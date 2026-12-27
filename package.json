@@ -1,0 +1,17 @@
+{
+  "name": "fulano",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@playwright/cli": "^0.1.27",
+    "docx": "^9.21.0",
+    "exceljs": "^4.4.0",
+    "marked": "^18.4.4",
+    "pptxgenjs": "^4.0.1"
+  }
+}

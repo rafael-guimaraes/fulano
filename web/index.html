@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fulano</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><svg class="face" viewBox="0 8 100 90" aria-hidden="true"><g class="hat"><path d="M27 43c0-21 8-28 23-28s23 7 23 28z"/><rect x="8" y="42" width="84" height="9" rx="4.5"/></g><g class="eyes"><circle cx="37" cy="64" r="5"/><circle cx="63" cy="64" r="5"/></g><path class="lids" d="M31 64q6 5 12 0M57 64q6 5 12 0"/><path d="M50 78c-5-6-13-4-20 2 7 7 16 6 20 1 4 5 13 6 20-1-7-6-15-8-20-2z"/><ellipse class="mouth" cx="50" cy="91" rx="7" ry="4.5"/></svg>Fulano</div>
+  <button type="button" class="new-chat" id="new-chat">
+    <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>Nova conversa
+  </button>
+  <nav id="chat-list" aria-label="Conversas"></nav>
+  <div class="power" id="power" role="status"></div>
+  <button type="button" class="side-action" id="open-skills">
+    <svg viewBox="0 0 20 20"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/></svg>Habilidades
+  </button>
+  <button type="button" class="side-action" id="open-settings">
+    <svg viewBox="0 0 20 20"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>Ajustes
+  </button>
+</aside>
+<main>
+  <section id="scroll"></section>
+  <div class="dock">
+    <form class="composer" id="composer">
+      <div class="tags" id="extras"></div>
+      <textarea id="input" rows="1" placeholder="Peça alguma coisa" aria-label="Mensagem"></textarea>
+      <div class="composer-row">
+        <div class="picker" id="add-menu"><button type="button" class="tool-button" id="add" aria-label="Anexar ou usar habilidade" aria-haspopup="menu"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button></div>
+        <div class="picker" id="model-picker"></div>
+        <div class="picker" id="mode-picker"></div>
+        <button type="button" class="chip" id="folder" aria-label="Pasta de trabalho"></button>
+        <button type="button" class="chip" id="think" aria-pressed="false">Raciocínio</button>
+        <span class="usage" id="usage"></span>
+        <button type="button" class="tool-button" id="dictate" aria-label="Ditar" title="Ditar" aria-pressed="false"><svg viewBox="0 0 20 20"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></button>
+        <button type="button" class="tool-button" id="talk" aria-label="Conversar por voz" title="Conversar por voz"><svg viewBox="0 0 20 20"><path d="M3 8.5v3M6.5 6v8M10 3.5v13M13.5 6v8M17 8.5v3"/></svg></button>
+        <button type="submit" class="send" id="send" aria-label="Enviar">
+          <svg class="icon-send" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+          <svg class="icon-stop" viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8" rx="1.5"/></svg>
+        </button>
+      </div>
+    </form>
+    <div class="voice" id="voice" hidden>
+      <button type="button" class="voice-face" id="voice-face" aria-label="Enviar ou interromper"></button>
+      <span id="voice-status" role="status"></span>
+      <button type="button" class="button" id="voice-end">Encerrar</button>
+    </div>
+  </div>
+</main>
+<div id="modal-root"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
