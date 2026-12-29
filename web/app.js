@@ -704,6 +704,11 @@ function askApproval(session, name, args, risk, signal) {
   })
 }
 
+function stuck(chat) {
+  const results = chat.messages.filter(message => message.role === 'tool')
+  return results.length >= 5 && results.slice(-5).every(message => message.ok === false)
+}
+
 function repeats(chat, name, args) {
   const key = JSON.stringify([name, args])
   const since = chat.messages.findLastIndex(message => message.role === 'user')
@@ -778,6 +783,7 @@ async function agentLoop(session, signal) {
     for (const call of message.tool_calls) chat.messages.push(await runTool(session, call, signal))
     await persist(chat)
     if (signal.aborted || !message.tool_calls.length) return
+    if (stuck(chat)) return showError(session, 'Travei repetindo a mesma ação sem avançar. Me diga como prefere seguir.')
   }
   showError(session, `Parei depois de ${config.max_steps} passos.`, 'Continuar', () => start(session))
 }
@@ -819,6 +825,7 @@ function start(session) {
 
 async function send(session, message) {
   const { chat } = session
+  await stopRun(session)
   if (!chat.messages.length) session.view.replaceChildren()
   chat.title ||= message.content.split('\n')[0].slice(0, 60)
   chat.messages.push({ role: 'user', ...message })
@@ -832,7 +839,7 @@ async function send(session, message) {
 async function submit() {
   const content = $('input').value.trim()
   const { session, files, skill } = state
-  if (!content || session.run) return
+  if (!content) return
   if (!state.settings.model) return loadModels()
   $('input').value = ''
   state.files = []
